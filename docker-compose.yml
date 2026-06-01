@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    container_name: store_intelligence_api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/store_intelligence
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16
+    container_name: store_intelligence_postgres
+    environment:
+      POSTGRES_DB: store_intelligence
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
